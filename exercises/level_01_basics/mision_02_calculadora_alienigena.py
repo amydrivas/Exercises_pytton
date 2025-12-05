@@ -1,19 +1,37 @@
 # Misión 2: La Calculadora Alienígena
-# Dificultad: Básica
+# Dificultad: Intermedia
 #
 # HISTORIA:
-# Has encontrado un antiguo artefacto alienígena que parece ser una calculadora.
-# Para activarla y abrir la puerta del templo, necesitas demostrar que entiendes
-# cómo funcionan las matemáticas básicas en este sistema.
+# El artefacto alienígena es más complejo de lo que pensábamos. No es solo una calculadora simple,
+# es un ordenador de navegación. Para activarlo, necesitamos implementar una CLASE llamada `CalculadoraAlien`.
+#
+# Esta calculadora debe ser capaz de realizar operaciones básicas y recordar el último resultado.
 #
 # OBJETIVO:
-# Completa la función `sumar` para que reciba dos números (a y b) y devuelva el resultado de sumarlos.
+# 1. Define una clase `CalculadoraAlien`.
+# 2. Implementa un método `__init__` que inicialice un atributo `memoria` en 0.
+# 3. Implementa un método `sumar(self, a, b)` que retorne la suma y guarde el resultado en `memoria`.
+# 4. Implementa un método `restar(self, a, b)` que retorne la resta y guarde el resultado en `memoria`.
+# 5. Implementa un método `obtener_memoria(self)` que devuelva el valor actual de `memoria`.
 #
 # PISTAS:
-# 1. Los argumentos de la función `a` y `b` son los números que recibes.
-# 2. Usa el operador `+` para sumar.
-# 3. No olvides usar `return` para devolver el resultado.
+# - Las clases se definen con `class NombreClase:`.
+# - Los métodos de instancia siempre llevan `self` como primer argumento.
+# - Para guardar algo en la instancia, usa `self.variable = valor`.
 
-def sumar(a, b):
-    # Repara el circuito de suma aquí
-    pass
+class CalculadoraAlien:
+    def __init__(self):
+        # Inicializa la memoria aquí
+        pass
+
+    def sumar(self, a, b):
+        # Suma a y b, guarda en memoria y retorna el resultado
+        pass
+
+    def restar(self, a, b):
+        # Resta b de a, guarda en memoria y retorna el resultado
+        pass
+
+    def obtener_memoria(self):
+        # Retorna el valor guardado en memoria
+        pass

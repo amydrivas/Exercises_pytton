@@ -1,5 +1,6 @@
 {
     "completed": [
-        "exercises/level_01_basics/ex01_hello.py"
+        "exercises/level_01_basics/mision_01_primer_contacto.py",
+        "exercises/level_01_basics/mision_02_calculadora_alienigena.py"
     ]
 }

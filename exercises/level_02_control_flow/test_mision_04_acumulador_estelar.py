@@ -1,7 +1,15 @@
-from mision_04_acumulador_estelar import suma_hasta
+from mision_04_acumulador_estelar import SistemaNavegacion
 
-def test_suma_hasta():
-    assert suma_hasta(1) == 1, "Error: Suma hasta 1 debe ser 1"
-    assert suma_hasta(3) == 6, "Error: Suma hasta 3 debe ser 6 (1+2+3)"
-    assert suma_hasta(5) == 15, "Error: Suma hasta 5 debe ser 15"
-    assert suma_hasta(0) == 0, "Error: Si no hay estrellas (0), la energía es 0"
+def test_navegacion():
+    nav = SistemaNavegacion()
+    
+    # Test cálculo normal
+    assert nav.calcular_energia_salto(3) == 6, "Suma hasta 3 debe ser 6"
+    assert nav.calcular_energia_salto(5) == 15, "Suma hasta 5 debe ser 15"
+    
+    # Test sobrecarga
+    assert nav.calcular_energia_salto(11) == -1, "Más de 10 estrellas debe retornar -1"
+    
+    # Test verificación
+    assert nav.verificar_ruta(5) == "Ruta Segura: 15 unidades", "Mensaje de ruta segura incorrecto"
+    assert nav.verificar_ruta(12) == "Ruta Peligrosa", "Mensaje de ruta peligrosa incorrecto"

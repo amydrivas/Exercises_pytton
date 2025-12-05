@@ -2,18 +2,30 @@
 # Dificultad: Básica
 #
 # HISTORIA:
-# Acabas de aterrizar en el planeta Pythonia. Los habitantes locales son amigables,
-# pero solo responden si les saludas correctamente en su idioma.
-# Tu comunicador universal necesita un pequeño ajuste para emitir el saludo estándar.
+# El comunicador universal es un dispositivo sofisticado. No basta con encenderlo;
+# debes configurarlo correctamente para establecer contacto con los habitantes de Pythonia.
 #
 # OBJETIVO:
-# Completa la función `hello_world` para que retorne exactamente el mensaje "Hola Mundo".
+# 1. Define una clase `Comunicador`.
+# 2. Implementa `__init__(self)`: Debe inicializar un atributo `canal` en None.
+# 3. Implementa `sintonizar(self, frecuencia)`: Guarda la frecuencia en `canal`.
+# 4. Implementa `enviar_mensaje(self, mensaje)`:
+#    - Si el canal es None, retorna "Error: Sin señal".
+#    - Si hay canal, retorna "[Canal X]: MENSAJE" (donde X es el canal y MENSAJE es el texto).
 #
 # PISTAS:
-# 1. En Python, las funciones pueden devolver valores usando la palabra clave `return`.
-# 2. Los textos (strings) siempre van entre comillas, simples ' ' o dobles " ".
-# 3. Asegúrate de respetar las mayúsculas y minúsculas. "hola mundo" no es lo mismo que "Hola Mundo".
+# - Recuerda usar `self.canal` para guardar el estado.
+# - Usa f-strings para formatear el mensaje: f"[Canal {self.canal}]: {mensaje}"
 
-def hello_world():
-    # Tu código va aquí abajo. ¡Haz que el comunicador funcione!
-    return "Hola Mundo"
+class Comunicador:
+    def __init__(self):
+        # Inicializa el hardware
+        pass
+
+    def sintonizar(self, frecuencia):
+        # Ajusta la frecuencia
+        pass
+
+    def enviar_mensaje(self, mensaje):
+        # Transmite el mensaje si hay señal
+        pass

@@ -1,7 +1,16 @@
-from mision_03_detector_de_energia import es_positivo
+from mision_03_detector_de_energia import AnalizadorDeEnergia
 
-def test_es_positivo():
-    assert es_positivo(10) is True, "Fallo: 10 unidades de energía deberían ser positivas."
-    assert es_positivo(1) is True, "Fallo: 1 unidad de energía debería ser positiva."
-    assert es_positivo(0) is False, "Fallo: 0 de energía no es suficiente (debe ser > 0)."
-    assert es_positivo(-5) is False, "Fallo: Energía negativa detectada. Peligro."
+def test_analizador():
+    analizador = AnalizadorDeEnergia()
+    
+    # Test filtrado
+    lecturas_mixtas = [10, -5, 0, 20, -1]
+    resultado = analizador.analizar_sensores(lecturas_mixtas)
+    assert resultado == [10, 20], "Debe filtrar negativos y ceros"
+    
+    # Test lista vacía o inválida
+    assert analizador.analizar_sensores([-1, 0]) == [], "Debe retornar lista vacía si no hay válidos"
+    
+    # Test promedio
+    assert analizador.promedio_energia([10, 20]) == 15, "El promedio de 10 y 20 debe ser 15"
+    assert analizador.promedio_energia([-5, 0]) == 0, "El promedio sin lecturas válidas debe ser 0"
