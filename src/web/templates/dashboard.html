@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning Path</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Python Learning Path</h1>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python Logo"
+                class="python-logo">
+            <p>Tu viaje hacia la maestría en Python</p>
+        </header>
+
+        <div class="progress-section">
+            <div class="progress-info">
+                <span>Progreso Total</span>
+                <span>{{ completed }} / {{ total }} Misiones</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: {{ progress }}%;"></div>
+            </div>
+            <div class="progress-percentage">{{ progress }}%</div>
+        </div>
+
+        <div class="levels-container">
+            {% for level_name, exercises in levels.items() %}
+            <div class="level-card">
+                <h2>{{ level_name | replace('_', ' ') | title }}</h2>
+                <div class="exercise-list">
+                    {% for ex in exercises %}
+                    <div class="exercise-item {{ 'completed' if ex.completed else 'pending' }}">
+                        <div class="status-icon">
+                            {% if ex.completed %}✓{% else %}○{% endif %}
+                        </div>
+                        <div class="exercise-details">
+                            <div class="exercise-header">
+                                <span class="exercise-name">{{ ex.name }}</span>
+                                <span class="difficulty-badge {{ ex.difficulty | lower }}">{{ ex.difficulty }}</span>
+                            </div>
+                            <span class="exercise-path">{{ ex.path }}</span>
+                        </div>
+                        {% if not ex.completed %}
+                        <div class="action-hint">
+                            <code>python main.py check {{ ex.path }}</code>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>
